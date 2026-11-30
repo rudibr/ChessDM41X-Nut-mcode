@@ -1,0 +1,165 @@
+; CHESS front end (FOCAL in ROM).  Engine: XROM 13,01 "CHE"
+; R00-R02 engine state, R03 level, R04 computer side (+1 W / -1 B)
+; R05 mode, R06 from, R07 to, R08 legal/out, R09 check, R10-R129 board
+LBL "CHESS"
+270
+PSIZE
+FIX 0
+CF 29
+CF 21
+"SIDE 1=W 2=B"
+PROMPT
+1.5
+-
+SIGN
+STO 04
+"LEVEL 1-4"
+PROMPT
+4
+X>Y?
+X<>Y
+1
+X<Y?
+X<>Y
+INT
+STO 03
+12
+STO 05
+XROM 13,1
+"YOUR MOVE"
+RCL 04
+X>0?
+GTO 12
+LBL 10
+1
+STO 05
+XROM 13,1
+RCL 09
+X#0?
+"|-+"
+RCL 08
+X=0?
+GTO 15
+LBL 21
+PROMPT
+100
+X>Y?
+GTO 17
+X<>Y
+STO 07
+100
+/
+INT
+XEQ 18
+STO 06
+RCL 07
+100
+MOD
+XEQ 18
+STO 07
+0
+STO 05
+XROM 13,1
+RCL 08
+X=0?
+GTO 14
+10
+STO 05
+XROM 13,1
+LBL 12
+"THINKING"
+AVIEW
+RCL 03
+STO 05
+XROM 13,1
+RCL 08
+X=0?
+GTO 16
+10
+STO 05
+XROM 13,1
+"ME "
+RCL 06
+XEQ 19
+100
+*
+RCL 07
+XEQ 19
++
+ARCL X
+GTO 10
+LBL 14
+"ILLEGAL"
+GTO 21
+LBL 15
+RCL 09
+X#0?
+"|-MATE"
+X=0?
+"|- DRAW"
+PROMPT
+LBL 16
+"STALEMATE"
+RCL 09
+X#0?
+"YOU WIN"
+PROMPT
+LBL 17
+X<>Y
+XEQ 18
+RCL IND X
+"-"
+X=0?
+GTO 21
+X<0?
+"B"
+X>0?
+"W"
+ABS
+INT
+1
+-
+17
+X<>Y
+Y^X
+14110354
+X<>Y
+/
+INT
+17
+MOD
+66
++
+XTOA
+GTO 21
+; fr -> q   (q = 20 + 10x - 99*INT(x/10))
+LBL 18
+RCL X
+10
+/
+INT
+-99
+*
+X<>Y
+10
+*
++
+20
++
+RTN
+; q -> fr
+LBL 19
+RCL X
+10
+MOD
+10
+*
+X<>Y
+10
+/
+INT
+2
+-
++
+RTN
+END
