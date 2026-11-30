@@ -107,3 +107,8 @@ The output is byte-identical to `rom/CHESS.MOD`.
 - The board is held in R10–R129 on a 10×12 mailbox.
 - The search is iterative negamax alpha-beta, with captures generated first, a pin shortcut for legality checks, and incremental piece-square evaluation.
 - Port-independent calls go through the OS `GOSUBn`/`GOLn` helpers, so the module works in any port.
+
+## Acknowledgements
+
+- [python-chess](https://github.com/niklasf/python-chess) (GPL-3.0) refereed the test games. It checked that every move was legal and detected mate, stalemate and draws. It is a test dependency only and is not part of the ROM.
+- No external engine (e.g. Stockfish) was used. All Elo figures come from matches between the two DM41X programs themselves.
